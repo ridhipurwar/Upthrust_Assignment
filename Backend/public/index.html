@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Mini Workflow</title>
+  <style>
+    body{font-family:Arial;margin:18px}
+    textarea,input,select,button{font-size:14px;padding:8px}
+    #history{margin-top:12px;border:1px solid #ddd;padding:10px;border-radius:6px;background:#fafafa}
+    .run{padding:8px;border-bottom:1px solid #eee}
+    .small{font-size:12px;color:#666}
+  </style>
+</head>
+<body>
+  <h1>Mini Workflow</h1>
+
+  <form id="form">
+    <label>Prompt<br/>
+      <textarea id="prompt" rows="2">Write a tweet about today's weather</textarea>
+    </label>
+    <br/>
+    <label>Action
+      <select id="action">
+        <option value="weather">weather</option>
+        <option value="github">github</option>
+        <option value="news">news</option>
+      </select>
+    </label>
+    <label>Location
+      <input id="location" value="Delhi" />
+    </label>
+    <button type="submit">Run</button>
+    <button type="button" id="refresh">Refresh History</button>
+  </form>
+
+  <div id="result"><strong>Last run:</strong><div id="last" class="small">No runs yet</div></div>
+
+  <h2>History</h2>
+  <div id="history">Loading...</div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
